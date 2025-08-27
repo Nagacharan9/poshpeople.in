@@ -1,0 +1,45 @@
+package myFirstProject;
+
+import java.time.Duration;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+public class PraticalProject {
+	public static void main(String[]args) throws InterruptedException{
+		WebDriver driver = new ChromeDriver();
+		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(20));
+		driver.manage().window().maximize();
+		
+		driver.get("https://poshpeople.in/");
+		WebDriverWait wait=new WebDriverWait(driver,Duration.ofSeconds(30));
+		wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//button[@class='m-search-form__button m:flex m:items-center']"))).click();
+		wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//input[@placeholder='Search products']"))).sendKeys("iphone case");
+		wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//button[@class=\'m-search-form--button\']"))).click();
+		Thread.sleep(3000);
+	    JavascriptExecutor js =(JavascriptExecutor) driver;
+	    js.executeScript("window.scrollBy(0,400)");
+        wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//a[@class=\'m-product-card__link m:block m:w-full\']"))).click();
+        Thread.sleep(2000);
+	    js.executeScript("window.scrollBy(0,400)");
+	    wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//button[@id='ProductSubmitButton-template--17601835368609__main']"))).click();
+	    Thread.sleep(3000);
+	    wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//a[@class='m-cart-drawer__link-to-cart m-button m-button--link']"))).click();
+	    
+	    String cartHeader = driver.findElement(By.xpath("//h1")).getText();
+
+	    if (cartHeader.contains("Shopping Cart")) {
+	        System.out.println("Test Passed: Product added to cart successfully");
+	    } else {
+	        System.out.println(" Test Failed: Cart page not displayed properly");
+	    }
+	    
+
+		driver.quit();
+		}
+
+}
